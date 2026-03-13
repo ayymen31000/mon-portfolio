@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Portfolio | Dev Web</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Inter:wght@300;400;600;700&display=swap');
+    :root { --neon:#00f5ff; --neon2:#b400ff; --bg:#060610; --card:#0f0f20; --border:rgba(0,245,255,0.15); --text:#c8cfe8; }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { font-family:'Inter',sans-serif; background:var(--bg); color:var(--text); overflow-x:hidden; }
+
+    /* CURSOR */
+    .cursor { width:12px; height:12px; background:var(--neon); border-radius:50%; position:fixed; pointer-events:none; z-index:9999; box-shadow:0 0 10px var(--neon), 0 0 30px var(--neon); }
+
+    /* NAV */
+    nav { position:fixed; top:0; width:100%; display:flex; justify-content:space-between; align-items:center; padding:1.2rem 4rem; background:rgba(6,6,16,.85); backdrop-filter:blur(12px); border-bottom:1px solid var(--border); z-index:100; }
+    .logo { font-family:'Share Tech Mono',monospace; font-size:1.3rem; color:var(--neon); text-shadow:0 0 12px var(--neon); }
+    .nav-links { display:flex; gap:2.5rem; list-style:none; }
+    .nav-links a { color:var(--text); text-decoration:none; font-size:.9rem; letter-spacing:1px; text-transform:uppercase; transition:color .3s; }
+    .nav-links a:hover { color:var(--neon); text-shadow:0 0 8px var(--neon); }
+
+    /* HERO */
+    #hero { min-height:100vh; display:flex; align-items:center; justify-content:center; position:relative; overflow:hidden; padding:2rem; }
+    .grid-bg { position:absolute; inset:0; background-image:linear-gradient(rgba(0,245,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(0,245,255,.04) 1px,transparent 1px); background-size:50px 50px; animation:gridMove 20s linear infinite; }
+    @keyframes gridMove { 0%{background-position:0 0} 100%{background-position:50px 50px} }
+    .hero-content { position:relative; text-align:center; }
+    .glitch { font-family:'Share Tech Mono',monospace; font-size:clamp(2.5rem,6vw,5rem); color:#fff; position:relative; display:inline-block; }
+    .glitch::before,.glitch::after { content:attr(data-text); position:absolute; top:0; left:0; width:100%; height:100%; }
+    .glitch::before { color:var(--neon); clip:rect(0,900px,0,0); animation:g1 2.5s infinite linear; }
+    .glitch::after { color:var(--neon2); clip:rect(0,900px,0,0); animation:g2 2.5s infinite linear; }
+    @keyframes g1 { 0%,100%{clip:rect(0,0,0,0)} 20%{clip:rect(10px,9999px,30px,0);transform:translate(-3px)} 40%{clip:rect(60px,9999px,80px,0);transform:translate(3px)} 60%{clip:rect(30px,9999px,50px,0);transform:translate(-2px)} 80%{clip:rect(80px,9999px,100px,0);transform:translate(2px)} }
+    @keyframes g2 { 0%,100%{clip:rect(0,0,0,0)} 25%{clip:rect(50px,9999px,70px,0);transform:translate(3px)} 45%{clip:rect(20px,9999px,40px,0);transform:translate(-3px)} 65%{clip:rect(70px,9999px,90px,0);transform:translate(2px)} 85%{clip:rect(5px,9999px,25px,0);transform:translate(-2px)} }
+    .pre-sub { font-family:'Share Tech Mono',monospace; font-size:1.1rem; color:var(--neon); margin-top:1rem; letter-spacing:3px; }
+    .subtitle { font-family:'Share Tech Mono',monospace; font-size:1.1rem; color:var(--neon); margin-top:.4rem; letter-spacing:3px; }
+    .subtitle span { animation:blink 1s infinite; }
+    @keyframes blink { 50%{opacity:0} }
+    .hero-desc { max-width:500px; margin:1.5rem auto 2.5rem; color:#8892b0; font-size:1rem; line-height:1.7; }
+    .btn-neon { display:inline-block; padding:.9rem 2.5rem; border:1px solid var(--neon); color:var(--neon); font-family:'Share Tech Mono',monospace; font-size:1rem; letter-spacing:2px; text-decoration:none; position:relative; overflow:hidden; transition:color .3s; }
+    .btn-neon::before { content:''; position:absolute; inset:0; background:var(--neon); transform:translateX(-100%); transition:transform .3s ease; z-index:-1; }
+    .btn-neon:hover::before { transform:translateX(0); }
+    .btn-neon:hover { color:#000; }
+    .scroll-indicator { position:absolute; bottom:2rem; left:50%; transform:translateX(-50%); display:flex; flex-direction:column; align-items:center; gap:.5rem; color:#4a5568; font-size:.75rem; letter-spacing:2px; }
+    .scroll-line { width:1px; height:50px; background:linear-gradient(to bottom,var(--neon),transparent); animation:scrollDrop 2s ease-in-out infinite; }
+    @keyframes scrollDrop { 0%,100%{opacity:0;transform:scaleY(0);transform-origin:top} 50%{opacity:1;transform:scaleY(1)} }
+
+    /* SECTIONS */
+    section { padding:6rem 4rem; max-width:1100px; margin:0 auto; }
+    .section-header { display:flex; align-items:center; gap:1.5rem; margin-bottom:3.5rem; }
+    .section-num { font-family:'Share Tech Mono',monospace; color:var(--neon); font-size:1rem; }
+    .section-title { font-size:clamp(1.5rem,3vw,2rem); font-weight:700; color:#ccd6f6; }
+    .section-line { flex:1; height:1px; background:linear-gradient(to right,var(--border),transparent); }
+
+    /* SKILLS */
+    .skills-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:1rem; }
+    .skill-item { background:var(--card); border:1px solid var(--border); border-radius:8px; padding:1.2rem; text-align:center; font-family:'Share Tech Mono',monospace; font-size:.85rem; color:var(--text); transition:border-color .3s,transform .3s,box-shadow .3s; }
+    .skill-item:hover { border-color:var(--neon); transform:translateY(-4px); box-shadow:0 0 20px rgba(0,245,255,.15); color:var(--neon); }
+    .skill-icon { font-size:1.8rem; margin-bottom:.5rem; }
+
+    /* PROJECTS */
+    .projects-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:1.5rem; }
+    .project-card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:1.8rem; transition:border-color .3s,transform .3s,box-shadow .3s; cursor:pointer; position:relative; overflow:hidden; }
+    .project-card::before { content:''; position:absolute; top:0; left:0; width:100%; height:3px; background:linear-gradient(90deg,var(--neon),var(--neon2)); transform:scaleX(0); transform-origin:left; transition:transform .4s ease; }
+    .project-card:hover { border-color:rgba(0,245,255,.4); transform:translateY(-6px); box-shadow:0 20px 40px rgba(0,0,0,.4); }
+    .project-card:hover::before { transform:scaleX(1); }
+    .project-top { display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:1rem; }
+    .folder-icon { font-size:2rem; }
+    .project-links { display:flex; gap:.8rem; }
+    .project-links a { color:#8892b0; font-size:1.2rem; text-decoration:none; transition:color .3s; }
+    .project-links a:hover { color:var(--neon); }
+    .project-name { font-size:1.1rem; font-weight:600; color:#ccd6f6; margin-bottom:.7rem; }
+    .project-desc { font-size:.88rem; color:#8892b0; line-height:1.65; }
+    .project-tags { display:flex; flex-wrap:wrap; gap:.5rem; margin-top:1.2rem; }
+    .tag { font-family:'Share Tech Mono',monospace; font-size:.72rem; color:var(--neon); background:rgba(0,245,255,.07); border:1px solid rgba(0,245,255,.2); padding:.2rem .6rem; border-radius:4px; }
+
+    /* CONTACT */
+    #contact { text-align:center; }
+    .contact-box { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:3.5rem 2rem; max-width:600px; margin:0 auto; }
+    .contact-box p { color:#8892b0; margin-bottom:2rem; line-height:1.7; }
+    .contact-links { display:flex; justify-content:center; gap:2rem; margin-top:2rem; }
+    .contact-link { color:var(--text); text-decoration:none; font-family:'Share Tech Mono',monospace; font-size:.85rem; transition:color .3s; }
+    .contact-link:hover { color:var(--neon); text-shadow:0 0 8px var(--neon); }
+    footer { text-align:center; padding:2rem; border-top:1px solid var(--border); font-family:'Share Tech Mono',monospace; font-size:.75rem; color:#4a5568; }
+
+    /* PARTICLES */
+    .particles { position:fixed; inset:0; pointer-events:none; z-index:0; overflow:hidden; }
+    .particle { position:absolute; width:2px; height:2px; background:var(--neon); border-radius:50%; animation:float linear infinite; opacity:0; }
+    @keyframes float { 0%{transform:translateY(100vh);opacity:0} 10%{opacity:.6} 90%{opacity:.3} 100%{transform:translateY(-10vh) translateX(50px);opacity:0} }
+    @media(max-width:768px) { nav{padding:1rem 1.5rem} .nav-links{gap:1.2rem} section{padding:4rem 1.5rem} }
+  </style>
+</head>
+<body>
+<div class="cursor" id="cursor"></div>
+<div class="particles" id="particles"></div>
+<nav>
+  <div class="logo">&lt;DevPortfolio /&gt;</div>
+  <ul class="nav-links">
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projets</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+<section id="hero">
+  <div class="grid-bg"></div>
+  <div class="hero-content">
+    <p class="pre-sub">// Bonjour, je suis</p>
+    <h1 class="glitch" data-text="CHEBAIKI AIMEN">CHEBAIKI AIMEN</h1>
+    <p class="subtitle" id="typedSub">Développeur Web<span>_</span></p>
+    <p class="hero-desc">Je conçois et développe des expériences web modernes, performantes et accessibles. Passionné par le code propre et les interfaces élégantes.</p>
+    <a href="#projects" class="btn-neon">[ VOIR MES PROJETS ]</a>
+  </div>
+  <div class="scroll-indicator"><span>SCROLL</span><div class="scroll-line"></div></div>
+</section>
+<section id="skills">
+  <div class="section-header"><span class="section-num">01.</span><h2 class="section-title">Compétences</h2><div class="section-line"></div></div>
+  <div class="skills-grid" id="skillsGrid"></div>
+</section>
+<section id="projects">
+  <div class="section-header"><span class="section-num">02.</span><h2 class="section-title">Projets</h2><div class="section-line"></div></div>
+  <div class="projects-grid" id="projectsGrid"></div>
+</section>
+<section id="contact">
+  <div class="section-header"><span class="section-num">03.</span><h2 class="section-title">Contact</h2><div class="section-line"></div></div>
+  <div class="contact-box">
+    <p>Disponible pour des projets freelance, des collaborations ou simplement échanger sur la tech. N'hésite pas à me contacter !</p>
+    <a href="mailto:chebaiki213@gmail.com" class="btn-neon">[ M'ENVOYER UN MESSAGE ]</a>
+    <div class="contact-links">
+      <a href="https://github.com/ayymen31000" class="contact-link">⚡ GitHub</a>
+      <a href="www.linkedin.com/in/aymen-chebaiki-45319219b" class="contact-link">💼 LinkedIn</a>
+      <a href="https://www.instagram.com/iamaymenchebaiki/" class="contact-link">🐦 insta</a>
+    </div>
+  </div>
+</section>
+<footer><p>// développé par CHEBAIKI Aimen| 2025</p></footer>
+<script>
+const cursor=document.getElementById('cursor');
+document.addEventListener('mousemove',e=>{cursor.style.left=e.clientX-6+'px';cursor.style.top=e.clientY-6+'px'});
+const pc=document.getElementById('particles');
+for(let i=0;i<40;i++){const p=document.createElement('div');p.className='particle';p.style.left=Math.random()*100+'vw';p.style.animationDuration=(8+Math.random()*15)+'s';p.style.animationDelay=(Math.random()*15)+'s';p.style.width=p.style.height=(1+Math.random()*2)+'px';if(Math.random()>.5)p.style.background='#b400ff';pc.appendChild(p)}
+const skills=[{icon:'🌐',name:'HTML5'},{icon:'🎨',name:'CSS3'},{icon:'⚡',name:'JavaScript'},{icon:'⚛️',name:'React'},{icon:'🔧',name:'Node.js'},{icon:'🗃️',name:'SQL'},{icon:'🐙',name:'Git'},{icon:'🐳',name:'Docker'}];
+document.getElementById('skillsGrid').innerHTML=skills.map(s=>`<div class="skill-item"><div class="skill-icon">${s.icon}</div>${s.name}</div>`).join('');
+const projects=[
+  {name:'E-Commerce Platform',desc:'Application de vente en ligne avec panier, paiement Stripe et dashboard admin.',tags:['React','Node.js','MongoDB','Stripe']},
+  {name:'Portfolio Generator',desc:"Outil pour créer un portfolio professionnel via un formulaire interactif.",tags:['Vue.js','CSS3','API']},
+  {name:'Chat App Realtime',desc:'Messagerie multi-room avec authentification JWT et WebSockets.',tags:['Socket.io','Express','JWT']},
+  {name:'Dashboard Analytics',desc:'Visualisation de données avec graphiques interactifs et filtres dynamiques.',tags:['D3.js','REST API','Tailwind']},
+  {name:'Task Manager CLI',desc:'Gestionnaire de tâches en CLI avec synchronisation cloud.',tags:['Node.js','SQLite','CLI']},
+  {name:'Weather PWA',desc:'Application météo progressive avec géolocalisation et mode hors ligne.',tags:['Vanilla JS','Service Worker','API']},
+];
+document.getElementById('projectsGrid').innerHTML=projects.map(p=>`<div class="project-card"><div class="project-top"><span class="folder-icon">📁</span><div class="project-links"><a href="#">⚡</a><a href="#">🔗</a></div></div><div class="project-name">${p.name}</div><div class="project-desc">${p.desc}</div><div class="project-tags">${p.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div></div>`).join('');
+const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.style.opacity='1';e.target.style.transform='translateY(0)'}}),{threshold:.1});
+document.querySelectorAll('.project-card,.skill-item,.contact-box').forEach(el=>{el.style.opacity='0';el.style.transform='translateY(30px)';el.style.transition='opacity .6s ease,transform .6s ease';obs.observe(el)});
+const subs=['Développeur Web Full-Stack',"Créateur d'interfaces",'Passionné de code','Problem Solver'];
+let si=0,ci=0,del=false;
+const subEl=document.getElementById('typedSub');
+function type(){const cur=subs[si];if(!del){subEl.innerHTML=cur.slice(0,++ci)+'<span>_</span>';if(ci===cur.length){del=true;setTimeout(type,2000);return}}else{subEl.innerHTML=cur.slice(0,--ci)+'<span>_</span>';if(ci===0){del=false;si=(si+1)%subs.length}}setTimeout(type,del?50:80)}
+setTimeout(type,1500);
+</script>
+</body>
+</html>
